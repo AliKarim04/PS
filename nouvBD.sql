@@ -1,4 +1,10 @@
 -- =============================================
+-- BASE DE DONNÉES : PATCH BRODERIE
+-- =============================================
+CREATE DATABASE IF NOT EXISTS patch_broderie;
+USE patch_broderie;
+
+-- =============================================
 -- 1. COMPTE CLIENT (optionnel)
 -- =============================================
 CREATE TABLE CompteClient (
@@ -6,7 +12,7 @@ CREATE TABLE CompteClient (
     nom             VARCHAR(100) NOT NULL,
     telephone       VARCHAR(20),
     email           VARCHAR(100) NOT NULL UNIQUE,
-    motDePasse      VARCHAR(255) NOT NULL,  -- stocké en hash bcrypt
+    motDePasse      VARCHAR(255) NOT NULL,
     dateInscription DATETIME DEFAULT NOW()
 );
 
@@ -15,8 +21,8 @@ CREATE TABLE CompteClient (
 -- =============================================
 CREATE TABLE Template (
     idTemplate      INT PRIMARY KEY AUTO_INCREMENT,
-    nom             VARCHAR(100),
-    prix            DECIMAL(10,2),
+    nom             VARCHAR(100) NOT NULL,
+    prix            DECIMAL(10,2) NOT NULL,
     patchImage      VARCHAR(255),
     description     VARCHAR(500),
     estDisponible   BOOLEAN DEFAULT TRUE
@@ -47,37 +53,30 @@ CREATE TABLE Commande (
                     ) DEFAULT 'en_attente',
     dateCommande    DATETIME DEFAULT NOW(),
     dateLivraison   DATETIME DEFAULT NULL,
-    prixTotale      DECIMAL(10,2) DEFAULT NULL,  -- calculé par C++
+    prixTotale      DECIMAL(10,2) DEFAULT NULL,
 
-    -- Client connecté OU invité (l'un des deux)
+    -- Client connecté OU invité
     idCompte        INT DEFAULT NULL,
     nomInvite       VARCHAR(100) DEFAULT NULL,
-    telInvite       VARCHAR(20)  DEFAULT NULL,
+    telInvite       VARCHAR(20) DEFAULT NULL,
 
-    -- Type de commande (l'un des deux)
+    -- Type de commande : template OU patch perso
     idTemplate      INT DEFAULT NULL,
     idPatchPerso    INT DEFAULT NULL,
 
-    FOREIGN KEY (idCompte)    REFERENCES CompteClient(idCompte),
-    FOREIGN KEY (idTemplate)  REFERENCES Template(idTemplate),
-    FOREIGN KEY (idPatchPerso) REFERENCES PatchPersonaliser(idPatchPerso),
-
-    -- Contrainte : invité OU connecté
-    CONSTRAINT chk_client CHECK (
-        (idCompte IS NOT NULL AND nomInvite IS NULL)
-        OR
-        (idCompte IS NULL AND nomInvite IS NOT NULL)
-    ),
-    -- Contrainte : template OU perso
-    CONSTRAINT chk_type CHECK (
-        (idTemplate IS NOT NULL AND idPatchPerso IS NULL)
-        OR
-        (idTemplate IS NULL AND idPatchPerso IS NOT NULL)
-    )
+    FOREIGN KEY (idCompte)
+        REFERENCES CompteClient(idCompte)
+        ON DELETE SET NULL,
+    FOREIGN KEY (idTemplate)
+        REFERENCES Template(idTemplate)
+        ON DELETE SET NULL,
+    FOREIGN KEY (idPatchPerso)
+        REFERENCES PatchPersonaliser(idPatchPerso)
+        ON DELETE SET NULL
 );
 
 -- =============================================
--- 5. CALCUL PRIX (géré par C++)
+-- 5. CALCUL PRIX (géré entièrement par C++)
 -- =============================================
 CREATE TABLE CalculPrix (
     idCalculPrix          INT PRIMARY KEY AUTO_INCREMENT,
@@ -97,21 +96,25 @@ CREATE TABLE CalculPrix (
     prixFinal             DECIMAL(10,2),
     dateCalcul            DATETIME DEFAULT NOW(),
 
-    idPatchPerso          INT,
-    FOREIGN KEY (idPatchPerso) REFERENCES PatchPersonaliser(idPatchPerso)
+    idPatchPerso          INT NOT NULL,
+    FOREIGN KEY (idPatchPerso)
+        REFERENCES PatchPersonaliser(idPatchPerso)
+        ON DELETE CASCADE
 );
 
 -- =============================================
 -- 6. PRODUIT RÉALISÉ (géré par C++ Admin)
 -- =============================================
 CREATE TABLE ProduitRealise (
-    idProduit       INT PRIMARY KEY AUTO_INCREMENT,
-    idCommande      INT NOT NULL,
-    quantiteRealisee INT DEFAULT 0,
-    dateRealisation  DATETIME DEFAULT NOW(),
-    note            VARCHAR(500),
+    idProduit           INT PRIMARY KEY AUTO_INCREMENT,
+    idCommande          INT NOT NULL,
+    quantiteRealisee    INT DEFAULT 0,
+    dateRealisation     DATETIME DEFAULT NOW(),
+    note                VARCHAR(500),
 
-    FOREIGN KEY (idCommande) REFERENCES Commande(idCommande)
+    FOREIGN KEY (idCommande)
+        REFERENCES Commande(idCommande)
+        ON DELETE CASCADE
 );
 
 -- =============================================
@@ -121,9 +124,20 @@ CREATE TABLE Notification (
     idNotification  INT PRIMARY KEY AUTO_INCREMENT,
     idCommande      INT NOT NULL,
     message         VARCHAR(500),
-    plateforme      VARCHAR(50),   -- 'whatsapp', 'facebook', etc.
-    statut          ENUM('envoyee', 'echouee', 'en_attente') DEFAULT 'en_attente',
+    plateforme      VARCHAR(50),
+    statut          ENUM(
+                        'en_attente',
+                        'envoyee',
+                        'echouee'
+                    ) DEFAULT 'en_attente',
     dateEnvoi       DATETIME DEFAULT NOW(),
 
-    FOREIGN KEY (idCommande) REFERENCES Commande(idCommande)
+    FOREIGN KEY (idCommande)
+        REFERENCES Commande(idCommande)
+        ON DELETE CASCADE
 );
+
+-- =============================================
+-- VÉRIFICATION
+-- =============================================
+SHOW TABLES;
