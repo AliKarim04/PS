@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCH — Connexion</title>
+  <link rel="stylesheet" href="patch_style.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-left">
+    <a href="menu.html" class="auth-brand">
+      <div class="auth-brand-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#c9a96e" stroke-width="1.3" width="15" height="15">
+          <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z"/>
+          <circle cx="8" cy="6" r="1.6" fill="#c9a96e" stroke="none"/>
+        </svg>
+      </div>
+      <span class="auth-brand-name">Patchify</span>
+    </a>
+    <div class="auth-quote">
+      <blockquote>Bon retour<br><em>parmi nous.</em></blockquote>
+      <p>Accès sécurisé &amp; confidentiel</p>
+    </div>
+    <div class="auth-left-bottom">
+      <p>&copy; 2025 PATCH &mdash; Tous droits réservés</p>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <h1>Connexion.</h1>
+        <p>Connectez-vous pour accéder à votre espace.</p>
+      </div>
+
+      <div id="msg" class="auth-msg"></div>
+
+      <form action="Se connecter.php" method="POST" onsubmit="return validate()">
+        <div class="a-field">
+          <label>Nom d'utilisateur</label>
+          <input type="text" name="username" placeholder="Votre nom">
+        </div>
+        <div class="a-field">
+          <label>Mot de passe</label>
+          <input type="password" name="password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="auth-submit">Se connecter</button>
+      </form>
+
+      <p class="auth-switch">Pas encore de compte ? <a href="inscription.html">S'inscrire</a></p>
+      <p class="auth-switch" style="margin-top:0.5rem;">
+        <a href="changer-mdp.html">Changer mon mot de passe</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function validate() {
+      const msg = document.getElementById('msg');
+      const u   = document.querySelector('input[name=username]').value;
+      const p   = document.querySelector('input[name=password]').value;
+      if (!u || !p) {
+        msg.className = 'auth-msg error';
+        msg.textContent = 'Remplir tous les champs.';
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+</body>
+</html>

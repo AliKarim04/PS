@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCH — Feedback</title>
+  <link rel="stylesheet" href="patch_style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="menu.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#c9a96e" stroke-width="1.3" width="15" height="15">
+          <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z"/>
+          <circle cx="8" cy="6" r="1.6" fill="#c9a96e" stroke="none"/>
+        </svg>
+      </div>
+      <span class="nav-logo-name">Patchify</span>
+    </a>
+    <div class="nav-links">
+      <a href="menu.html">Menu</a>
+      <a href="template.php">Template</a>
+      <a href="personnaliser.html">Personnaliser</a>
+      <a href="feedback.html" class="active">Feedback</a>
+    </div>
+    <div class="nav-right">
+      <a href="profil.php">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="13" height="13">
+          <circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+        </svg>
+        Profil
+      </a>
+      <a href="panier.html">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="13" height="13">
+          <path d="M1 1h2.5l2 8h7l2-6H4.5"/><circle cx="6.5" cy="13" r="1"/><circle cx="11" cy="13" r="1"/>
+        </svg>
+        Panier&nbsp;<span class="nav-badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="feedback-wrap">
+
+    <div class="section-head">
+      <span class="eyebrow">Ce que disent nos clients</span>
+    </div>
+
+    <div style="text-align:center;">
+      <span class="reviews-tab-btn">Reviews</span>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="r-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">&ldquo;Un travail exceptionnel. Mon patch personnalisé est arrivé parfaitement brodé, exactement comme je l'imaginais. Je recommande vivement.&rdquo;</p>
+        <div class="r-author">
+          <div class="r-avatar">SL</div>
+          <div>
+            <div class="r-author-name">Sophie Laurent</div>
+            <div class="r-author-date">Mars 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="r-card featured">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">&ldquo;Service impeccable du début à la fin. L'équipe a su capturer l'identité de notre club en un seul patch. Nos membres sont ravis.&rdquo;</p>
+        <div class="r-author">
+          <div class="r-avatar">MA</div>
+          <div>
+            <div class="r-author-name">Marc Antoine</div>
+            <div class="r-author-date">Février 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="r-card">
+        <div class="r-stars">★★★★<span class="r-star-empty">★</span></div>
+        <p class="r-text">&ldquo;Qualité de broderie remarquable. Les fils sont denses, les couleurs fidèles. Un vrai savoir-faire artisanal que l'on ressent dès la première touche.&rdquo;</p>
+        <div class="r-author">
+          <div class="r-avatar">CK</div>
+          <div>
+            <div class="r-author-name">Camille Khoury</div>
+            <div class="r-author-date">Janvier 2025</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="feedback-divider">
+
+    <div class="feedback-form-wrap">
+
+      <div class="section-head" style="text-align:left;margin-bottom:2rem;">
+        <span class="eyebrow">Partagez votre expérience</span>
+        <h2 class="section-title" style="text-align:left;font-size:36px;">Laisser un feedback</h2>
+      </div>
+
+      <form onsubmit="submitFeedback(event)">
+        <div class="f-form-row">
+          <div class="f-field">
+            <label>Prénom &amp; Nom</label>
+            <input type="text" id="fb-nom" placeholder="Votre nom">
+          </div>
+          <div class="f-field">
+            <label>Note</label>
+            <div class="star-rating-input" id="star-rating">
+              <span data-v="1">★</span>
+              <span data-v="2">★</span>
+              <span data-v="3">★</span>
+              <span data-v="4">★</span>
+              <span data-v="5">★</span>
+            </div>
+            <input type="hidden" id="fb-note" value="0">
+          </div>
+        </div>
+
+        <div class="f-field">
+          <label>Votre avis</label>
+          <textarea id="fb-avis" placeholder="Décrivez votre expérience..." style="min-height:100px;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-full" style="margin-top:0.5rem;">Envoyer mon avis</button>
+      </form>
+
+      <div id="fb-msg" class="msg-bar"></div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // Star rating interaction
+    const stars = document.querySelectorAll('#star-rating span');
+    let selectedNote = 0;
+
+    stars.forEach(s => {
+      s.addEventListener('mouseenter', () => {
+        const v = parseInt(s.dataset.v);
+        stars.forEach(x => x.classList.toggle('lit', parseInt(x.dataset.v) <= v));
+      });
+      s.addEventListener('mouseleave', () => {
+        stars.forEach(x => x.classList.toggle('lit', parseInt(x.dataset.v) <= selectedNote));
+      });
+      s.addEventListener('click', () => {
+        selectedNote = parseInt(s.dataset.v);
+        document.getElementById('fb-note').value = selectedNote;
+        stars.forEach(x => x.classList.toggle('lit', parseInt(x.dataset.v) <= selectedNote));
+      });
+    });
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      const msg = document.getElementById('fb-msg');
+      const nom  = document.getElementById('fb-nom').value.trim();
+      const note = document.getElementById('fb-note').value;
+      const avis = document.getElementById('fb-avis').value.trim();
+      if (!nom || note === '0' || !avis) {
+        msg.className = 'msg-bar error';
+        msg.textContent = 'Veuillez remplir tous les champs et sélectionner une note.';
+        return;
+      }
+      msg.className = 'msg-bar success';
+      msg.textContent = 'Merci pour votre avis, ' + nom + ' !';
+      document.getElementById('fb-nom').value  = '';
+      document.getElementById('fb-avis').value = '';
+      selectedNote = 0;
+      document.getElementById('fb-note').value = 0;
+      stars.forEach(x => x.classList.remove('lit'));
+    }
+
+    fetch('get_panier.php').then(r=>r.json()).then(d=>{
+      document.getElementById('cart-count').textContent = d.length;
+    }).catch(()=>{});
+  </script>
+
+</body>
+</html>

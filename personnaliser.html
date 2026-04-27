@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCH — Personnaliser</title>
+  <link rel="stylesheet" href="patch_style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="menu.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#c9a96e" stroke-width="1.3" width="15" height="15">
+          <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z"/>
+          <circle cx="8" cy="6" r="1.6" fill="#c9a96e" stroke="none"/>
+        </svg>
+      </div>
+      <span class="nav-logo-name">Patchify</span>
+    </a>
+    <div class="nav-links">
+      <a href="menu.html">Menu</a>
+      <a href="template.php">Template</a>
+      <a href="personnaliser.html" class="active">Personnaliser</a>
+      <a href="feedback.html">Feedback</a>
+    </div>
+    <div class="nav-right">
+      <a href="profil.php">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="13" height="13">
+          <circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+        </svg>
+        Profil
+      </a>
+      <a href="panier.html">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="13" height="13">
+          <path d="M1 1h2.5l2 8h7l2-6H4.5"/><circle cx="6.5" cy="13" r="1"/><circle cx="11" cy="13" r="1"/>
+        </svg>
+        Panier&nbsp;<span class="nav-badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="perso-wrap">
+
+    <h1 class="perso-title">Personnaliser.</h1>
+    <p class="perso-sub">Créez votre patch unique en quelques étapes.</p>
+
+    <form action="panier.php" method="POST" enctype="multipart/form-data" onsubmit="return buildDetail()">
+      <input type="hidden" name="action" value="ajouter">
+      <input type="hidden" name="type"   value="personnalise">
+      <input type="hidden" name="prix"   value="0">
+      <input type="hidden" name="qte"    value="1">
+      <input type="hidden" name="detail" id="detail-field">
+
+      <div class="form-row">
+        <div class="f-field">
+          <label>Prénom</label>
+          <input type="text" id="prenom" placeholder="Votre prénom">
+        </div>
+        <div class="f-field">
+          <label>Nom</label>
+          <input type="text" id="nom-client" placeholder="Votre nom">
+        </div>
+      </div>
+
+      <div class="f-field">
+        <label>Texte du patch</label>
+        <input type="text" id="texte-patch" name="nom" placeholder="Ex. : Famille Dupont, Club Élite...">
+      </div>
+
+      <div class="form-row">
+        <div class="f-field">
+          <label>Couleur principale</label>
+          <select id="couleur">
+            <option value="Or">Or</option>
+            <option value="Argent">Argent</option>
+            <option value="Noir">Noir</option>
+            <option value="Blanc">Blanc</option>
+            <option value="Rouge">Rouge</option>
+            <option value="Bleu marine">Bleu marine</option>
+            <option value="Bordeaux">Bordeaux</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label>Style de broderie</label>
+          <select id="style">
+            <option value="Classique">Classique</option>
+            <option value="Moderne">Moderne</option>
+            <option value="Vintage">Vintage</option>
+            <option value="Minimaliste">Minimaliste</option>
+            <option value="Baroque">Baroque</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="f-field">
+        <label>Message ou instructions</label>
+        <textarea id="instructions" placeholder="Détails supplémentaires, demandes spéciales..."></textarea>
+      </div>
+
+      <hr class="f-divider">
+
+      <span class="f-label-section">Votre logo / fichier</span>
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" name="logo" id="logo-input" accept=".png,.svg,.pdf">
+        <div class="drop-icon">↑</div>
+        <p class="drop-text">Glissez votre fichier ou cliquez pour importer</p>
+        <small class="drop-hint">PNG, SVG, PDF — max 10 Mo</small>
+      </div>
+      <p id="file-name" style="font-size:12px;color:var(--ink-faint);margin-top:8px;"></p>
+
+      <div class="f-field" style="margin-top:1.5rem;">
+        <label>Mesure</label>
+        <select name="mesure">
+          <option value="5x5cm">5 × 5 cm</option>
+          <option value="10x10cm" selected>10 × 10 cm</option>
+          <option value="15x15cm">15 × 15 cm</option>
+          <option value="20x20cm">20 × 20 cm</option>
+          <option value="Sur mesure">Sur mesure</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-full">Ajouter au panier</button>
+    </form>
+
+    <p class="form-hint">Déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+
+  </div>
+
+  <script>
+    // Build the detail string from all fields before submitting
+    function buildDetail() {
+      const prenom       = document.getElementById('prenom').value.trim();
+      const nomClient    = document.getElementById('nom-client').value.trim();
+      const texte        = document.getElementById('texte-patch').value.trim();
+      const couleur      = document.getElementById('couleur').value;
+      const style        = document.getElementById('style').value;
+      const instructions = document.getElementById('instructions').value.trim();
+
+      const detail = [
+        prenom       ? 'Prénom: ' + prenom             : '',
+        nomClient    ? 'Nom: '    + nomClient           : '',
+        texte        ? 'Texte: '  + texte               : '',
+        'Couleur: '  + couleur,
+        'Style: '    + style,
+        instructions ? 'Instructions: ' + instructions  : ''
+      ].filter(Boolean).join(' | ');
+
+      document.getElementById('detail-field').value = detail;
+      return true;
+    }
+
+    // Show filename on select
+    document.getElementById('logo-input').addEventListener('change', function() {
+      const fn = this.files[0] ? this.files[0].name : '';
+      document.getElementById('file-name').textContent = fn ? '📎 ' + fn : '';
+    });
+
+    fetch('get_panier.php').then(r=>r.json()).then(d=>{
+      document.getElementById('cart-count').textContent = d.length;
+    }).catch(()=>{});
+  </script>
+
+</body>
+</html>

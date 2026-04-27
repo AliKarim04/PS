@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCH — Artisanat &amp; Identité</title>
+  <link rel="stylesheet" href="patch_style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="menu.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#c9a96e" stroke-width="1.3" width="15" height="15">
+          <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z"/>
+          <circle cx="8" cy="6" r="1.6" fill="#c9a96e" stroke="none"/>
+        </svg>
+      </div>
+      <span class="nav-logo-name">Patchify</span>
+    </a>
+    <div class="nav-links">
+      <a href="menu.html" class="active">Menu</a>
+      <a href="template.php">Template</a>
+      <a href="personnaliser.html">Personnaliser</a>
+      <a href="feedback.html">Feedback</a>
+    </div>
+    <div class="nav-right">
+      <a href="profil.php">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="13" height="13">
+          <circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.3 2.7-6 6-6s6 2.7 6 6"/>
+        </svg>
+        Profil
+      </a>
+      <a href="panier.html">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" width="13" height="13">
+          <path d="M1 1h2.5l2 8h7l2-6H4.5"/><circle cx="6.5" cy="13" r="1"/><circle cx="11" cy="13" r="1"/>
+        </svg>
+        Panier&nbsp;<span class="nav-badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-arch-inner"></div>
+    <div class="hero-arch"></div>
+    <div class="hero-content">
+      <span class="eyebrow">Artisanat &amp; Identité</span>
+      <h1 class="hero-title">Chaque fil,<br><em>une histoire.</em></h1>
+      <p class="hero-sub">
+        Patch est un atelier de broderie artisanale haut de gamme.<br>
+        Nous concevons des patchs personnalisés qui incarnent votre identité&nbsp;&mdash;<br>
+        pour les familles, les clubs, les maisons de mode et les esprits libres.
+      </p>
+      <div class="hero-ctas">
+        <a href="template.php" class="btn-dark">Voir les templates</a>
+        <a href="personnaliser.html" class="btn-outline">Créer mon patch</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    fetch('get_panier.php').then(r=>r.json()).then(d=>{
+      document.getElementById('cart-count').textContent = d.length;
+    }).catch(()=>{});
+  </script>
+
+</body>
+</html>

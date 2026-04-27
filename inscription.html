@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCH — Inscription</title>
+  <link rel="stylesheet" href="patch_style.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-left">
+    <a href="menu.html" class="auth-brand">
+      <div class="auth-brand-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#c9a96e" stroke-width="1.3" width="15" height="15">
+          <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z"/>
+          <circle cx="8" cy="6" r="1.6" fill="#c9a96e" stroke="none"/>
+        </svg>
+      </div>
+      <span class="auth-brand-name">Patchify</span>
+    </a>
+    <div class="auth-quote">
+      <blockquote>Votre patch,<br><em>votre identité.</em></blockquote>
+      <p>Inscription sécurisée &amp; confidentielle</p>
+    </div>
+    <div class="auth-left-bottom">
+      <p>&copy; 2025 PATCH &mdash; Tous droits réservés</p>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <h1>Inscription.</h1>
+        <p>Rejoignez-nous en quelques secondes.</p>
+      </div>
+
+      <div id="msg" class="auth-msg"></div>
+
+      <form action="inscrip.php" method="POST" onsubmit="return validate()">
+        <div class="a-field">
+          <label>Nom complet</label>
+          <input type="text" name="nom" placeholder="Votre nom">
+        </div>
+        <div class="a-field">
+          <label>Téléphone</label>
+          <input type="tel" name="telephone" placeholder="06 00 00 00 00">
+        </div>
+        <div class="a-field">
+          <label>Adresse email</label>
+          <input type="email" name="email" placeholder="email@exemple.com">
+        </div>
+        <div class="a-field">
+          <label>Mot de passe</label>
+          <input type="password" name="password" id="pw" placeholder="••••••••">
+        </div>
+        <div class="a-field">
+          <label>Confirmer le mot de passe</label>
+          <input type="password" name="confirm_password" id="cpw" placeholder="••••••••">
+        </div>
+        <button type="submit" class="auth-submit">Créer mon compte</button>
+      </form>
+
+      <p class="auth-switch">Déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+    </div>
+  </div>
+
+  <script>
+    function validate() {
+      const msg = document.getElementById('msg');
+      const pw  = document.getElementById('pw').value;
+      const cpw = document.getElementById('cpw').value;
+      if (!pw || !cpw) {
+        msg.className = 'auth-msg error';
+        msg.textContent = 'Remplir tous les champs.';
+        return false;
+      }
+      if (pw !== cpw) {
+        msg.className = 'auth-msg error';
+        msg.textContent = 'Les mots de passe ne correspondent pas.';
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+</body>
+</html>
