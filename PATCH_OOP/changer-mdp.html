@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCH — Changer le mot de passe</title>
+  <link rel="stylesheet" href="patch_style.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-left">
+    <a href="menu.html" class="auth-brand">
+      <div class="auth-brand-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#c9a96e" stroke-width="1.3" width="15" height="15">
+          <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z"/>
+          <circle cx="8" cy="6" r="1.6" fill="#c9a96e" stroke="none"/>
+        </svg>
+      </div>
+      <span class="auth-brand-name">Patchify</span>
+    </a>
+    <div class="auth-quote">
+      <blockquote>Sécurisez<br><em>votre accès.</em></blockquote>
+      <p>Modification sécurisée</p>
+    </div>
+    <div class="auth-left-bottom">
+      <p>&copy; 2025 PATCH &mdash; Tous droits réservés</p>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <h1>Nouveau mot de passe.</h1>
+        <p>Entrez votre ancien mot de passe pour continuer.</p>
+      </div>
+
+      <div id="msg" class="auth-msg"></div>
+
+      <form action="Changer le mot de passe.php" method="POST" onsubmit="return validate()">
+        <div class="a-field">
+          <label>Nom d'utilisateur</label>
+          <input type="text" name="username" placeholder="Votre nom">
+        </div>
+        <div class="a-field">
+          <label>Ancien mot de passe</label>
+          <input type="password" name="old_password" placeholder="••••••••">
+        </div>
+        <div class="a-field">
+          <label>Nouveau mot de passe</label>
+          <input type="password" name="new_password" id="npw" placeholder="••••••••">
+        </div>
+        <div class="a-field">
+          <label>Confirmer le nouveau mot de passe</label>
+          <input type="password" name="confirm_password" id="cpw" placeholder="••••••••">
+        </div>
+        <button type="submit" class="auth-submit">Changer le mot de passe</button>
+      </form>
+
+      <p class="auth-switch">Retour à la <a href="connexion.html">connexion</a></p>
+    </div>
+  </div>
+
+  <script>
+    function validate() {
+      const msg = document.getElementById('msg');
+      const u   = document.querySelector('input[name=username]').value;
+      const old = document.querySelector('input[name=old_password]').value;
+      const npw = document.getElementById('npw').value;
+      const cpw = document.getElementById('cpw').value;
+      if (!u || !old || !npw || !cpw) {
+        msg.className = 'auth-msg error';
+        msg.textContent = 'Remplir tous les champs.';
+        return false;
+      }
+      if (npw !== cpw) {
+        msg.className = 'auth-msg error';
+        msg.textContent = 'Les nouveaux mots de passe ne correspondent pas.';
+        return false;
+      }
+      return true;
+    }
+  </script>
+
+</body>
+</html>

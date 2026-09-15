@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PATCH — Message</title>
+  <link rel="stylesheet" href="patch_style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-left">
+    <a href="menu.html" class="auth-brand">
+      <div class="auth-brand-icon">
+        <svg viewBox="0 0 16 16" fill="none" stroke="#c9a96e" stroke-width="1.3" width="15" height="15">
+          <path d="M8 1C5.24 1 3 3.24 3 6c0 3.75 5 9 5 9s5-5.25 5-9c0-2.76-2.24-5-5-5z"/>
+          <circle cx="8" cy="6" r="1.6" fill="#c9a96e" stroke="none"/>
+        </svg>
+      </div>
+      <span class="auth-brand-name">Patchify</span>
+    </a>
+    <div class="auth-quote">
+      <blockquote>Petit souci,<br><em>on corrige.</em></blockquote>
+      <p>Validation sécurisée</p>
+    </div>
+    <div class="auth-left-bottom">
+      <p>&copy; 2025 PATCH &mdash; Tous droits réservés</p>
+    </div>
+  </div>
+
+  <div class="auth-right">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <h1 id="title">Erreur.</h1>
+        <p id="subtitle">Veuillez vérifier les informations saisies.</p>
+      </div>
+      <div id="msg" class="auth-msg error" style="display:block;"></div>
+      <a id="back-link" href="connexion.html" class="auth-submit" style="display:block;text-align:center;text-decoration:none;">Retour</a>
+      <p class="auth-switch" id="switch-link"></p>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type') || 'login';
+    const code = params.get('code') || 'unknown';
+    const messages = {
+      empty: 'Veuillez remplir tous les champs obligatoires.',
+      bad_login: 'Nom d\'utilisateur ou mot de passe incorrect.',
+      password_mismatch: 'Les mots de passe ne correspondent pas.',
+      email_exists: 'Cette adresse email est déjà utilisée.',
+      invalid_email: 'Adresse email invalide.',
+      server: 'Une erreur est survenue. Veuillez réessayer.',
+      login_required: 'Veuillez vous connecter avant de continuer.',
+      bad_request: 'Données invalides. Veuillez vérifier le formulaire.',
+      unknown: 'Veuillez vérifier les informations saisies.'
+    };
+    document.getElementById('msg').textContent = messages[code] || messages.unknown;
+    const back = document.getElementById('back-link');
+    const sw = document.getElementById('switch-link');
+    if (type === 'register') {
+      document.getElementById('title').textContent = 'Inscription.';
+      document.getElementById('subtitle').textContent = 'Votre inscription n\'a pas pu être validée.';
+      back.href = 'inscription.html';
+      back.textContent = 'Retour à l\'inscription';
+      sw.innerHTML = 'Déjà un compte ? <a href="connexion.html">Se connecter</a>';
+    } else if (type === 'cart') {
+      document.getElementById('title').textContent = 'Panier.';
+      document.getElementById('subtitle').textContent = 'Votre action n\'a pas pu être validée.';
+      back.href = 'panier.html';
+      back.textContent = 'Retour au panier';
+    } else {
+      document.getElementById('title').textContent = 'Connexion.';
+      document.getElementById('subtitle').textContent = 'Connexion impossible.';
+      back.href = 'connexion.html';
+      back.textContent = 'Retour à la connexion';
+      sw.innerHTML = 'Pas encore de compte ? <a href="inscription.html">S\'inscrire</a>';
+    }
+  </script>
+</body>
+</html>
